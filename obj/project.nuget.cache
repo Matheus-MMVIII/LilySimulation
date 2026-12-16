@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "kyxXGgfN/S8=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\mathe\\OneDrive\\Desktop\\LilySimulation\\LilySimulation.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\mathe\\.nuget\\packages\\raylib-cs\\8.1.0\\raylib-cs.8.1.0.nupkg.sha512"
+  ],
+  "logs": []
+}
