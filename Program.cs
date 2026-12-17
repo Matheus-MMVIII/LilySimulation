@@ -3,6 +3,7 @@ using System;
 using System.Numerics;
 using Raylib_cs;
 using LilySimulation.Rendering;
+using LilySimulation.Voxels;
 
 namespace LilySimulation;
 
@@ -16,49 +17,14 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
-        Raylib.InitWindow(
-            ScreenWidth,
-            ScreenHeight,
-            "Lily Simulation"
-        );
+        Renderer3D.InicializeWindow(ScreenWidth, ScreenHeight, "Lily Simulation");
 
-        Raylib.SetTargetFPS(60);
-
-
-        while (!Raylib.WindowShouldClose())
+        var voxels = new List<Voxel>
         {
-            Camera3D camera = CameraController.CreateCamera();
-            CameraController.UpdateCameraOrbit();
+            new Voxel { Position = new(0.5f, 0.5f, 0.5f), Color = Color.Brown, Type = VoxelType.Center },
+            new Voxel { Position = new(0.5f, 1.5f, 0.5f), Color = Color.Brown, Type = VoxelType.Center }
+        };
 
-
-            Raylib.BeginDrawing();
-
-            Raylib.ClearBackground(Color.RayWhite);
-
-            Raylib.BeginMode3D(camera);
-
-            Raylib.DrawGrid(32, 1f);
-
-
-            Raylib.DrawCube(
-                cubePosition,
-                1f, 1f, 1f,
-                Color.SkyBlue
-            );
-
-            Raylib.DrawCubeWires(
-                cubePosition,
-                1f, 1f, 1f,
-                Color.DarkBlue
-            );
-
-            Raylib.EndMode3D();
-
-            Raylib.DrawFPS(20, 10);
-
-            Raylib.EndDrawing();
-        }
-
-        Raylib.CloseWindow();
+        Renderer3D.Draw(voxels);
     }
 }
