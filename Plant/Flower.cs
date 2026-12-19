@@ -10,12 +10,14 @@ public class Flower
 
     public float OpeningProgress { get; set; } // 0f -> 1f
 
-    public void CreatePetals()
+    public void CreatePetals(Vector3[] Directions)
     {
         for (int i = 0; i < 4; i++)
         {
             Petal petal = new Petal
             {
+                Position = Position,
+                Direction = Directions[i],
                 Length = 4f,
                 Width = 3f
             };

@@ -68,7 +68,7 @@ public class Lily
                         OpeningProgress = 0f
                     };
 
-                    Flower.CreatePetals();
+                    Flower.CreatePetals(Directions);
                 }
                 else
                 {
