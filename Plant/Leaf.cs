@@ -12,7 +12,4 @@ public class Leaf
 
     public float Width { get; set; }
 
-    public float GrowthProgress { get; set; }
-
-    public float Angle { get; set; }
 }
