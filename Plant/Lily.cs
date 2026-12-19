@@ -62,7 +62,17 @@ public class Lily
             case < 40:
                 if (Flower == null)
                 {
-                    
+                    Flower = new Flower
+                    {
+                        Position = new Vector3(Position.X, Position.Y + Stem.Height, Position.Z),
+                        OpeningProgress = 0f
+                    };
+
+                    Flower.CreatePetals();
+                }
+                else
+                {
+                    Flower.OpeningProgress += 0.1f;
                 }
                 break;
             default:
