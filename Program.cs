@@ -12,8 +12,6 @@ internal static class Program
     private const int ScreenWidth = 1280;
     private const int ScreenHeight = 720;
 
-    private static Vector3 cubePosition = new(0.5f, 0.5f, 0.5f);
-
     [STAThread]
     private static void Main()
     {
