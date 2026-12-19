@@ -19,8 +19,8 @@ internal static class Program
 
         var voxels = new List<Voxel>
         {
-            new Voxel { Position = new(0.5f, 0.5f, 0.5f), Color = Color.Brown, Type = VoxelType.Center },
-            new Voxel { Position = new(0.5f, 1.5f, 0.5f), Color = Color.Brown, Type = VoxelType.Center }
+            new Voxel { Position = new(0.5f, 0.5f, 0.5f), Color = Color.Brown, Type = VoxelType.Stem },
+            new Voxel { Position = new(0.5f, 1.5f, 0.5f), Color = Color.Brown, Type = VoxelType.Stem }
         };
 
         Renderer3D.Draw(voxels);

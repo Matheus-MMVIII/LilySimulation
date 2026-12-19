@@ -12,11 +12,8 @@ public struct Voxel
 
 public enum VoxelType
 {
-    Root,
-    Bulb,
     Stem,
     Leaf,
-    Bud,
     Petal,
-    Center
+    Flower
 }
