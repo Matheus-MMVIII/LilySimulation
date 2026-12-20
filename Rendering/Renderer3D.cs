@@ -20,44 +20,40 @@ public class Renderer3D
 
     public static void Draw(List<Voxel> voxels)
     {
-        while (!Raylib.WindowShouldClose())
+        Camera3D camera = CameraController.CreateCamera();
+        CameraController.UpdateCameraOrbit();
+
+        Raylib.BeginDrawing();
+
+        Raylib.ClearBackground(Color.RayWhite);
+
+        Raylib.BeginMode3D(camera);
+
+        Raylib.DrawGrid(32, s_cubeSize);
+
+        foreach (var voxel in voxels)
         {
-            Camera3D camera = CameraController.CreateCamera();
-            CameraController.UpdateCameraOrbit();
+            Raylib.DrawCube(
+                voxel.Position,
+                s_cubeSize, s_cubeSize, s_cubeSize,
+                voxel.Color
+            );
 
-            Raylib.BeginDrawing();
-
-            Raylib.ClearBackground(Color.RayWhite);
-
-            Raylib.BeginMode3D(camera);
-
-            Raylib.DrawGrid(32, s_cubeSize);
-
-            foreach (var voxel in voxels)
-            {
-                Raylib.DrawCube(
-                    voxel.Position,
-                    s_cubeSize, s_cubeSize, s_cubeSize,
-                    voxel.Color
-                );
-
-                Raylib.DrawCubeWires(
-                    voxel.Position,
-                    s_cubeSize, s_cubeSize, s_cubeSize,
-                    Color.Black
-                );
-            }
-            
-            Raylib.EndMode3D();
-
-            Raylib.DrawFPS(20, 10);
-
-            Raylib.EndDrawing();
+            Raylib.DrawCubeWires(
+                voxel.Position,
+                s_cubeSize, s_cubeSize, s_cubeSize,
+                Color.Black
+            );
         }
-        CloseWindow();
+        
+        Raylib.EndMode3D();
+
+        Raylib.DrawFPS(20, 10);
+
+        Raylib.EndDrawing();
     }
 
-    private static void CloseWindow()
+    public static void CloseWindow()
     {
         Raylib.CloseWindow();
     }

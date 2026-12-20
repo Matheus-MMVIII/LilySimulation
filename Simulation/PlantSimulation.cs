@@ -4,8 +4,8 @@ namespace LilySimulation.Simulation;
 
 public class PlantSimulation
 {
-    private static Lily? _lily;
-    public static Lily CreateLily()
+    private Lily? _lily;
+    public Lily CreateLily()
     {
         int seed = Random.Shared.Next();
         Console.WriteLine("seed: "+ seed);
@@ -15,7 +15,7 @@ public class PlantSimulation
         return _lily = new(random.Next());
     }
 
-    public static void Update(float deltaTime)
+    public void Update(float deltaTime)
     {
         _lily.Age += deltaTime;
 
