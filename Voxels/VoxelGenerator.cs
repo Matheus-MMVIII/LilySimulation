@@ -1,6 +1,7 @@
 using System.Numerics;
 using Raylib_cs;
 using LilySimulation.Plant;
+using System.Diagnostics;
 
 namespace LilySimulation.Voxels;
 
@@ -16,7 +17,7 @@ public class VoxelGenerator
         {
             voxels.Add(new Voxel
             {
-                Position = new Vector3(initialPos.X, initialPos.Y + lily.Stem.Height, initialPos.Z),
+                Position = new Vector3(initialPos.X, initialPos.Y + i, initialPos.Z),
                 Color = Color.Brown,
                 Type = VoxelType.Stem
             });

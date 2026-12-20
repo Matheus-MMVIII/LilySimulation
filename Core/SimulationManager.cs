@@ -29,7 +29,6 @@ public class SimulationManager
             List<Voxel> voxels = VoxelGenerator.GenerateVoxels(lily);
 
             Renderer3D.Draw(voxels);
-        
         }
         Renderer3D.CloseWindow();
 

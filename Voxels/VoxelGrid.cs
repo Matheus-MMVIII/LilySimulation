@@ -7,7 +7,7 @@ public class VoxelGrid
     private static Voxel RoundVoxel(Voxel voxel)
     {
         return new Voxel {
-            Position = new Vector3((int)MathF.Round(voxel.Position.X), (int)MathF.Round(voxel.Position.Y), (int)MathF.Round(voxel.Position.Z)),
+            Position = new Vector3((int)MathF.Round(voxel.Position.X)+0.5f, (int)MathF.Round(voxel.Position.Y)+0.5f, (int)MathF.Round(voxel.Position.Z)+0.5f),
             Color = voxel.Color,
             Type = voxel.Type
             };

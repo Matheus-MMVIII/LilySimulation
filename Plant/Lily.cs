@@ -6,13 +6,9 @@ public class Lily
 {
     public Vector3 Position { get; set; }
     public int Seed { get; }
-
     public float Age { get; set; }
-
     public Stem Stem { get; set; }
-
     public List<Leaf> Leaves { get; set; } = new();
-
     public Flower? Flower { get; set; }
 
     private static Vector3[] Directions =
@@ -23,9 +19,11 @@ public class Lily
         new Vector3(0, 0, -1)
     };
 
-    public Lily(int seed)
+    public Lily(Vector3 position, int seed)
     {
         Seed = seed;
+
+        Position = position;
 
         Stem = new Stem{
             Height = 0f,
@@ -35,13 +33,14 @@ public class Lily
 
     public void Update()
     {
+        Console.WriteLine("Age: "+Age);
         switch (Age)
         {
-            case < 10:
-                Stem.Height += 0.1f;
+            case < 30:
+                Stem.Height += 0.01f;
                 break;
-            case < 20:
-                Stem.Height += 0.1f;
+            case < 60:
+                Stem.Height += 0.01f;
                 if (Leaves.Count < 4)
                 {
                     var l = new Leaf
@@ -59,7 +58,7 @@ public class Lily
                     leaf.Length += 0.1f;
                 }
                 break;
-            case < 40:
+            case < 100:
                 if (Flower == null)
                 {
                     Flower = new Flower
@@ -78,5 +77,6 @@ public class Lily
             default:
                 break;
         }
+        Age += 0.05f;
     }
 }

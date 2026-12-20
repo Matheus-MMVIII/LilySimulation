@@ -1,3 +1,4 @@
+using System.Numerics;
 using LilySimulation.Plant;
 
 namespace LilySimulation.Simulation;
@@ -12,7 +13,7 @@ public class PlantSimulation
 
         Random random = new Random(seed);
 
-        return _lily = new(random.Next());
+        return _lily = new(Vector3.Zero, random.Next());
     }
 
     public void Update(float deltaTime)
