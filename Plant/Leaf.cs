@@ -8,7 +8,7 @@ public class Leaf
 
     public Vector3 Direction { get; set; }
 
-    public float Length { get; set; }
+    public float Heigth { get; set; }
 
     public float Width { get; set; }
 

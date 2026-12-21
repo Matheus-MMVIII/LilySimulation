@@ -29,7 +29,7 @@ public class Renderer3D
 
         Raylib.BeginMode3D(camera);
 
-        Raylib.DrawGrid(32, s_cubeSize);
+        Raylib.DrawGrid(64, s_cubeSize);
 
         foreach (var voxel in voxels)
         {

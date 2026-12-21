@@ -22,14 +22,14 @@ public class CameraController
             yaw -= mouseDelta.X * 0.01f;
             pitch -= mouseDelta.Y * 0.01f;
 
-            pitch = Math.Clamp(pitch, 0.1f, 1.45f);
+            pitch = Math.Clamp(pitch, 0.1f, 1.55f);
         }
 
         float wheel = Raylib.GetMouseWheelMove();
 
         distance -= wheel * 0.7f;
 
-        distance = Math.Clamp(distance, 3f, 20f);
+        distance = Math.Clamp(distance, 3f, 50f);
     }
 
     public static Camera3D CreateCamera()

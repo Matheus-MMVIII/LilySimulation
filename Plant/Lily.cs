@@ -36,10 +36,10 @@ public class Lily
         Console.WriteLine("Age: "+Age);
         switch (Age)
         {
-            case < 30:
-                Stem.Height += 0.01f;
+            case < 15:
+                Stem.Height += 0.05f;
                 break;
-            case < 60:
+            case < 30:
                 Stem.Height += 0.01f;
                 if (Leaves.Count < 4)
                 {
@@ -47,7 +47,7 @@ public class Lily
                     {
                         Position = Position + new Vector3(0, Stem.Height, 0f),
                         Direction = Directions[Leaves.Count],
-                        Length = 2f,
+                        Heigth = 2f,
                         Width = 1f
                     };
                     Leaves.Add(l);
@@ -55,7 +55,11 @@ public class Lily
 
                 foreach (Leaf leaf in Leaves)
                 {
-                    leaf.Length += 0.1f;
+                    if (leaf.Heigth < 7)
+                        leaf.Heigth += 0.01f;
+
+                    if (leaf.Width < 3)
+                        leaf.Width += 0.005f;
                 }
                 break;
             case < 100:
